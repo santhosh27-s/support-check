@@ -1,0 +1,912 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NesoraHub | Customer Support</title>
+
+<style>
+
+/* =================================
+   NESORAHUB COLOR PALETTE
+================================= */
+
+:root {
+  --main-bg: #F7F4EE;
+  --card-bg: #FFFFFF;
+  --primary: #2563EB;
+  --secondary: #F97316;
+  --hover-blue: #60A5FA;
+  --hover-orange: #EA580C;
+  --heading: #2D2A26;
+  --body-text: #6B7280;
+  --border: #E5E7EB;
+  --highlight: #DCC8B1;
+  --secondary-bg: #EDE6DA;
+  --sale: #EF4444;
+  --success: #10B981;
+  --warning: #F59E0B;
+}
+
+/* GLOBAL */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--main-bg);
+  color: var(--heading);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* HEADER */
+
+.header {
+  background: var(--card-bg);
+  padding: 20px 8%;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.logo span {
+  color: var(--secondary);
+}
+
+/* HERO */
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 45px;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: var(--secondary-bg);
+  color: var(--hover-orange);
+  padding: 7px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 43px);
+  margin-bottom: 12px;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.hero p {
+  color: var(--body-text);
+  max-width: 580px;
+  margin: auto;
+}
+
+/* SEARCH */
+
+.search-container {
+  max-width: 600px;
+  margin: 25px auto 0;
+  display: flex;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px;
+}
+
+.search-container input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 12px;
+  background: transparent;
+}
+
+.search-container button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.search-container button:hover {
+  background: var(--hover-blue);
+}
+
+/* SECTIONS */
+
+.section {
+  max-width: 1150px;
+  margin: 35px auto;
+  padding: 0 22px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.section-heading h2 {
+  font-size: 27px;
+  margin-bottom: 6px;
+}
+
+.section-heading p {
+  color: var(--body-text);
+}
+
+/* CATEGORY CARDS */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.category-card {
+  background: var(--card-bg);
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  transition: .3s;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--highlight);
+  box-shadow: 0 8px 22px rgba(45,42,38,.07);
+}
+
+.category-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--secondary-bg);
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.category-card h3 {
+  margin-bottom: 7px;
+}
+
+.category-card p {
+  color: var(--body-text);
+  font-size: 14px;
+}
+
+/* SUPPORT CONTAINER */
+
+.support-container {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.support-info,
+.support-form {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 30px;
+  border-radius: 13px;
+}
+
+.support-info h2,
+.support-form h2 {
+  margin-bottom: 10px;
+}
+
+.support-info > p,
+.form-description {
+  color: var(--body-text);
+  font-size: 14px;
+}
+
+.info-item {
+  background: var(--secondary-bg);
+  padding: 16px;
+  margin-top: 16px;
+  border-radius: 9px;
+}
+
+.info-item h3 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.info-item p {
+  color: var(--body-text);
+  font-size: 13px;
+}
+
+.status {
+  display: inline-block;
+  background: #D1FAE5;
+  color: #047857;
+  padding: 4px 10px;
+  font-size: 11px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+/* FORM */
+
+.form-group {
+  margin-top: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 8px;
+  outline: none;
+  background: var(--card-bg);
+  color: var(--heading);
+  font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.10);
+}
+
+.form-group textarea {
+  min-height: 125px;
+  resize: vertical;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: .3s;
+}
+
+.submit-btn:hover {
+  background: var(--hover-orange);
+}
+
+/* SUCCESS MESSAGE */
+
+.result {
+  display: none;
+  background: #D1FAE5;
+  border: 1px solid var(--success);
+  color: #047857;
+  padding: 16px;
+  border-radius: 9px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+/* FAQ */
+
+.faq-container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.faq-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  margin-bottom: 13px;
+  overflow: hidden;
+}
+
+.faq-item summary {
+  padding: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.faq-item summary::after {
+  content: "+";
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  padding: 0 18px 18px;
+  color: var(--body-text);
+  font-size: 14px;
+}
+
+.no-results {
+  color: var(--sale);
+  text-align: center;
+  padding: 15px;
+}
+
+/* NOTICE */
+
+.notice {
+  background: #FFF7E6;
+  border-left: 4px solid var(--warning);
+  padding: 15px;
+  border-radius: 7px;
+  color: var(--heading);
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: 65px;
+  background: var(--heading);
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.footer-logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.footer-logo span {
+  color: var(--secondary);
+}
+
+.footer p {
+  color: #D1D5DB;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.copyright {
+  margin-top: 15px !important;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .support-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 550px) {
+  .header {
+    padding: 15px 5%;
+  }
+
+  .hero {
+    padding-top: 45px;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .support-info,
+  .support-form {
+    padding: 20px;
+  }
+
+  .search-container button {
+    padding: 10px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+  <a href="index.html" class="logo">
+    Nesora<span>Hub</span>
+  </a>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+  <span class="hero-tag">CUSTOMER CARE CENTER</span>
+
+  <h1>How Can We <span>Help You?</span></h1>
+
+  <p>
+    Welcome to NesoraHub Support.
+    Find answers, resolve issues and get help
+    with your shopping experience.
+  </p>
+
+  <div class="search-container">
+
+    <input
+      type="text"
+      id="faqSearch"
+      placeholder="Search your questions..."
+    >
+
+    <button type="button" id="searchBtn">
+      Search
+    </button>
+
+  </div>
+
+</section>
+
+<!-- SUPPORT CATEGORIES -->
+
+<section class="section">
+
+  <div class="section-heading">
+    <h2>How Can We Assist You?</h2>
+    <p>Select a category to understand how we can help.</p>
+  </div>
+
+  <div class="category-grid">
+
+    <div class="category-card">
+      <div class="category-icon">📦</div>
+      <h3>Order Tracking</h3>
+      <p>Check your order status and delivery information.</p>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon">💳</div>
+      <h3>Payment Issues</h3>
+      <p>Get assistance with payments and transaction problems.</p>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon">↩️</div>
+      <h3>Returns & Refunds</h3>
+      <p>Find help with return requests and refund queries.</p>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon">🚚</div>
+      <h3>Delivery Support</h3>
+      <p>Resolve shipping and delivery-related questions.</p>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon">🛍️</div>
+      <h3>Product Enquiries</h3>
+      <p>Get information about products and availability.</p>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon">👤</div>
+      <h3>Account Support</h3>
+      <p>Get assistance with account and login issues.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="section" id="contact">
+
+  <div class="section-heading">
+    <h2>Contact Our Support Team</h2>
+    <p>Submit your issue and our support team can assist you.</p>
+  </div>
+
+  <div class="support-container">
+
+    <!-- SUPPORT INFORMATION -->
+
+    <div class="support-info">
+
+      <h2>We're Here to Help!</h2>
+
+      <p>
+        Your satisfaction matters to us.
+        Tell us about your issue using the support form.
+      </p>
+
+      <div class="info-item">
+        <h3>📦 Order Assistance</h3>
+        <p>Help with orders and tracking.</p>
+      </div>
+
+      <div class="info-item">
+        <h3>💳 Payment Assistance</h3>
+        <p>Help with payments and refunds.</p>
+      </div>
+
+      <div class="info-item">
+        <h3>✉️ Email Support</h3>
+        <p>support@nesorahub.com</p>
+      </div>
+
+      <div class="info-item">
+        <h3>🕒 Working Hours</h3>
+        <p>Monday – Saturday</p>
+        <p>9:00 AM – 6:00 PM</p>
+        <span class="status">Support Information</span>
+      </div>
+
+      <div class="notice">
+        <strong>Important:</strong>
+        Never share your password, OTP or banking PIN
+        in a support request.
+      </div>
+
+    </div>
+
+    <!-- SUPPORT FORM -->
+
+    <div class="support-form">
+
+      <h2>Submit a Support Ticket</h2>
+
+      <p class="form-description">
+        Fill in the details below to describe your issue.
+      </p>
+
+      <form id="supportForm">
+
+        <div class="form-group">
+          <label for="customerName">Full Name *</label>
+
+          <input
+            type="text"
+            id="customerName"
+            placeholder="Enter your full name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="customerEmail">Email Address *</label>
+
+          <input
+            type="email"
+            id="customerEmail"
+            placeholder="Enter your email address"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="orderId">Order ID</label>
+
+          <input
+            type="text"
+            id="orderId"
+            placeholder="Enter your order ID (optional)"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="category">Issue Category *</label>
+
+          <select id="category" required>
+            <option value="">Choose an issue</option>
+            <option>Order Tracking</option>
+            <option>Payment Issue</option>
+            <option>Return / Refund</option>
+            <option>Delivery Issue</option>
+            <option>Product Enquiry</option>
+            <option>Account Issue</option>
+            <option>Other</option>
+          </select>
+
+        </div>
+
+        <div class="form-group">
+          <label for="priority">Priority *</label>
+
+          <select id="priority" required>
+            <option value="">Select priority</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+
+        </div>
+
+        <div class="form-group">
+          <label for="message">Describe Your Issue *</label>
+
+          <textarea
+            id="message"
+            placeholder="Explain your problem here..."
+            required
+          ></textarea>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+          Submit Support Request →
+        </button>
+
+      </form>
+
+      <div
+        class="result"
+        id="result"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FAQ SECTION -->
+
+<section class="section" id="faq">
+
+  <div class="section-heading">
+    <h2>Frequently Asked Questions</h2>
+    <p>Quick answers to common customer questions.</p>
+  </div>
+
+  <div class="faq-container">
+
+    <details class="faq-item">
+      <summary>How can I track my order?</summary>
+      <p>
+        Visit the My Orders section and select your order
+        to check its current status.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How can I cancel my order?</summary>
+      <p>
+        Check the cancellation option in your order details.
+        Availability depends on the order status.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How can I request a refund?</summary>
+      <p>
+        Submit a support request under Returns & Refunds
+        with your order details.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>What should I do if payment fails?</summary>
+      <p>
+        Check your bank or payment app for the transaction
+        status before attempting another payment.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How can I change my delivery address?</summary>
+      <p>
+        Check your order details for address editing options.
+        Changes may not be available after dispatch.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How can I contact customer support?</summary>
+      <p>
+        Use the support ticket form above to submit your query.
+      </p>
+    </details>
+
+    <p id="noResults" class="no-results" hidden>
+      No matching questions found.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+  <div class="footer-logo">
+    Nesora<span>Hub</span>
+  </div>
+
+  <p>Your Shopping. Your Happiness. Our Priority.</p>
+
+  <p class="copyright">
+    © 2026 NesoraHub. All Rights Reserved.
+  </p>
+
+</footer>
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
+<script>
+
+// SUPPORT TICKET DEMO
+
+const supportForm =
+  document.getElementById("supportForm");
+
+supportForm.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const name = document
+    .getElementById("customerName")
+    .value.trim();
+
+  const ticketId = "NES-" +
+    Date.now().toString().slice(-8);
+
+  const result =
+    document.getElementById("result");
+
+  result.style.display = "block";
+
+  result.innerHTML = `
+    <strong>✓ Support Request Created!</strong>
+    Thank you, ${escapeHTML(name)}.
+    <br>
+    Your Ticket ID:
+    <strong>${ticketId}</strong>
+    <br>
+    Please save your ticket ID for reference.
+    <br><br>
+    <small>
+      This is a front-end demo.
+      Your request has not been sent to a support team.
+    </small>
+  `;
+
+  supportForm.reset();
+
+});
+
+
+// PREVENT HTML INJECTION
+
+function escapeHTML(value) {
+
+  return value.replace(/[&<>"']/g, function(char) {
+
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+
+  });
+
+}
+
+
+// FAQ SEARCH
+
+const searchButton =
+  document.getElementById("searchBtn");
+
+searchButton.addEventListener("click", searchFAQ);
+
+document.getElementById("faqSearch")
+  .addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+      event.preventDefault();
+      searchFAQ();
+    }
+
+  });
+
+
+function searchFAQ() {
+
+  const query = document
+    .getElementById("faqSearch")
+    .value.toLowerCase().trim();
+
+  const faqItems =
+    document.querySelectorAll(".faq-item");
+
+  const noResults =
+    document.getElementById("noResults");
+
+  let found = false;
+
+  faqItems.forEach(item => {
+
+    const matches = item.innerText
+      .toLowerCase()
+      .includes(query);
+
+    item.style.display =
+      matches ? "block" : "none";
+
+    item.open = Boolean(query && matches);
+
+    if (matches) {
+      found = true;
+    }
+
+  });
+
+  noResults.hidden = !query || found;
+
+  if (!query) {
+
+    faqItems.forEach(item => {
+      item.style.display = "block";
+      item.open = false;
+    });
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
+suppor
